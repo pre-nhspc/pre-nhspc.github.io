@@ -281,7 +281,7 @@ main {
                     <li>即日起開放報名</li>
                     <li><b>12/4（五）晚上 11:59 報名截止</b></li>
                     <li>12/11（五） 系統測試前寄送比賽通知</li>
-                    <li>12/11（五）17:00～ 12/12（六）24:00 參賽者系統測試</li>
+                    <li>12/11（五）9:00～ 12/13（日）7:00 參賽者系統測試</li>
                     <li>12/13（日）9:00-14:00 模擬賽</li>
                 </ul>
                 <div class="section-title">競賽規則</div>
@@ -337,6 +337,19 @@ main {
             if(info.classList.contains("show"))info.classList.remove("show"), title.classList.remove("shrink");
             else info.classList.add("show"), title.classList.add("shrink");
         }
+        // From the start of the contest (12/13 09:00 Taipei) the first button
+        // links to the live ranking; pages left open switch at that moment.
+        (function(){
+            const start = Date.parse("2026-12-13T09:00:00+08:00");
+            const show = () => {
+                const btn = document.getElementById("enroll-btn");
+                btn.href = "https://ranking.nhspc.cc/";
+                btn.textContent = "即時記分板";
+            };
+            const wait = start - Date.now();
+            if (wait <= 0) show();
+            else if (wait < 2147483647) setTimeout(show, wait);
+        })();
     </script>
 </body>
 </html>
